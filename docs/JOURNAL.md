@@ -178,3 +178,21 @@ decided:  reading of the evidence (architect's): text does not separate winners 
 blocked:  his go; any training or local loop loads his Mac and needs his yes
 model:    claude-fable-5-2 (orchestrator)
 ```
+
+### 2026-11-20 · spec 0002 approved, second review, losing-edits arm queued
+
+```
+stack:    owizdom/edits, local only
+pr:       none
+did:      wrote spec 0002 (edit proposer on flock) and the edits contract; staged tools; amended the spec after an outside review Wisdom pasted
+files:    ~/Desktop/docs/yukon-model/0002-edit-proposer.md, docs/specs/edits-contract.md, pyproject.toml, uv.lock, docs/JOURNAL.md
+evidence: his words: "yes write the one-page plan, lets go, after the plan, run it and please make sure you tests properly and commit, groundtruth"; later "queue the losing-edits arm as a second run".
+          flock base commit 8b3e50914217ad540c0bcbb8be7f43608fe160cd (last of 320 training-period promoted commits; 79 held out), checked out from the local mirror into work/flock-base with no Yukon link.
+          work/bin/uli built with go 1.27.1 from a clone of uli at e2ca987, the last commit before the existing release uli-node binary (2 Nov 10:05); his uli checkout was only read.
+          flock's setup.sh installs Rust toolchain 1.97.0 through rustup; rustup had stable, nightly-2025-12-06, 1.85.0, 1.93.0, 1.95.0.
+decided:  (1) Spec 0002 section 3 now refuses the claim that winners teach more than losers; section 5a queues a losing-edits arm, gated on the primary passing.
+          (2) The 0.38 to 0.41 contender score on flock is below chance and undiagnosed; it is not cited as evidence.
+          (3) The stricter compression figure (added lines only, flock 17%) is the one to quote.
+blocked:  none; Checkpoint B precedes any model load
+model:    claude-fable-5-2 (orchestrator)
+```
