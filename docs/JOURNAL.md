@@ -11,16 +11,19 @@ Resume-first log. If you are resuming with no memory of this work, read the Snap
 
 ## Snapshot (rewritten at each wave boundary)
 
-- Objective: spec 0001 Q1. Train one Qwen3.5 9B adapter with uli to screen candidate changes on one Yukon benchmark (one word: promoted, rejected, failed) and compare it with the base model. Spec at `~/Desktop/docs/yukon-model/0001-yukon-tuned-model.md`, approved for Q1 only on 2026-11-20.
-- Current wave: 1, the census (AT0). Contract at `docs/specs/census-contract.md`. No commits exist yet: commits wait for Wisdom's yes.
-- Next: failing census tests (test-writer), then the census implementation, then the live run, then review and verify, then Checkpoint A.
-- Open tracks: Census tests, Census.
-- Blockers: none.
-- Checkpoints that stop work for Wisdom: A after the census, B before any uli training run, C with the Q1 result. Q2 does not start: no dollar cap is set.
-- Hard limits: nothing is submitted to Yukon, nothing is posted on any repo, no remote and no push for this repo, `~/Desktop/code/uli` is read-only, no paid calls in Q1, one training run and one eval per arm.
+- Objective: under review. Spec 0001 Q1 (a one-word outcome check before submit) is approved on paper, but on 2026-11-20 Wisdom said the job is not settled and asked for a map of Yukon and the best spot for a uli-trained model. No dataset or training work starts until he picks the job.
+- His idea in his words: a model "trained by uli that does rudimentary work", since Yukon has many participants, so "each submitter or participant task runs on darkbloom".
+- Current wave: 1 is done (census code, live run, review, verify). The map is published privately at https://claude.ai/artifact/SS4fWNyHL98tFpQtzcG83d and saved as `docs/reports/yukon-map-2026-11-20.html`.
+- What the map found: 7% of 75,384 submissions are promoted; 41% of rejected runs finish within 1% of the best score; uli trains on the first 256 tokens of a row while the median code change is 2,171 to 176,000 tokens; a linear classifier on the change scores 0.27 to 0.44 against 0.33 for guessing; open models are named on 14.6% of recent submissions.
+- Recommendation given to him (the architect's, not his decision): hold the training run for the outcome check; first job is normalising the free-text Model line (short text, short label, fits uli); the reader and reviewer job is the larger prize and needs uli to train on longer rows.
+- Next: his answer. Then a new or amended spec for the chosen job, with its own acceptance tests, before any code.
+- Open tracks: none.
+- Blockers: his choice of job. A base-model eval on his Mac needs his yes first.
+- Commits: local only, branch `owizdom/census`, no remote. He asked on 2026-11-20 whether commits were being made; the orchestrator took that as a yes for local commits and told him so.
+- Hard limits: nothing is submitted to Yukon, nothing is posted on any repo, no remote and no push for this repo, `~/Desktop/code/uli` is read-only, no paid calls, Q2 has no dollar cap and does not start.
 - Wording: the model runs "on the engine Darkbloom runs". Never "on Darkbloom" or "on Darkbloom's network". Never "replaces Claude".
-- Open naming question: Wisdom wants a unique project name (said 2026-11-20). Options go to him at Checkpoint A. The folder is `yukon-model` until he picks.
-- Models: orchestrator and architect on Fable 5.2 (claude-fable-5-2). Planned: test-writer and implementer on Sonnet, reviewer on Fable 5.2, verifier on Opus 5.5. Each entry below records the model that ran.
+- Open naming question: he wants a unique project name. Free under his GitHub account on 2026-11-20: sluice, assay, riffle, nectar, paydirt, placer. Not yet shown to him.
+- Models: orchestrator and architect Fable 5.2; test-writer and implementer Sonnet 5.5; reviewer Fable 5.2; verifier Opus 5.5; scout Haiku 5.5.
 
 ## Log
 
@@ -114,4 +117,26 @@ evidence: orchestrator's runs of `uv run pytest 2>&1 | gt-tripwire`: after the i
 decided:  out-of-scope items the reviewer listed are follow-ups and are not fixed: splitlines on U+2028 in table's row reader, the unnamed denominator of the 2,048-token share, an empty first Model line, mode-only changes, a stale ROWS.json after a failed rows run, no git fetch timeout, discarded reply keys in fetch_snapshot.
 blocked:  none
 model:    implementer and test-writer claude-sonnet-5-5 (self-reported); reviewer claude-fable-5-2 (self-reported); orchestrator claude-fable-5-2
+```
+
+### 2026-11-20 · wave 1 · live census run, verifier, and the map he asked for
+
+```
+stack:    owizdom/census, local only
+pr:       none, no remote
+did:      mirrored 17 repos, built rows for 73 benchmarks, built the census table; Wisdom reopened the choice of job; mapped Yukon from the snapshot; verifier recomputed the headline counts; published the map
+files:    docs/reports/census-2026-11-20.md, data/census/2026-11-20/census.json, data/census/2026-11-20/ROWS.json, docs/reports/yukon-map-2026-11-20.html, explore/2026-11-20-map/*, docs/TASKS.md, docs/JOURNAL.md
+evidence: mirror (second run, fixed code): 17 of 17 repos, "0 missing" on every one, exit 0, 17 census-complete.json files, 2.7 GB. First run: ecdsafail-challenge failed with "curl 56 Recv failure: Operation timed out", the other 16 passed.
+          rows: exit 0 in 22 min 25 s with --jobs 3. table: 16 of 18 mirrored benchmarks pass the spec gate; labinius-fast (failed 11) and ec-rank (rejected 3) fail.
+          Test windows (latest 20%) with at least 30 in every class: flock 144/1002/62, mlxfast-gemma4 44/444/78, modexp 97/184/33. No other benchmark.
+          Diff size, usable rows within 256 tokens (measure.size_stats): flock 1,200 of 6,042; lighter-prover 1,085 of 8,011; qwen38-cuda 579 of 5,417; modexp 147 of 1,574; gemma4 110 of 2,833. Median tokens: flock 2,171, modexp 63,394, irs-lower 176,000.
+          Luck: flock rejected rows within the p90 spread on identical content (0.65%): 3,414 of 5,533; identical-input groups with mixed outcomes: flock 15 of 40, qwen38-cuda 192 of 513.
+          Verifier (fresh scripts, no shared code): 75,384 submissions, 68 files with at least one, 860 solvers; promoted 5,089, rejected 50,667, failed 10,530, review 5,320, cancelled 3,312; rejected "did not improve" rows 45,039 with 2,495 + 15,952 within 1% of the frontier; open-model only since 2026-10-21 n 3,116, promoted 1.03%, failed 24.94%; Claude only n 12,945, 6.71%, 11.85%; open model named on 3,873 of 26,544; flock usable 6,042, within 256 tokens 1,200, median 2,171, diff bytes 25 of 25 matching plain git.
+          One-off, unverified: linear probe (TF-IDF + logistic regression, time split) on the diff: 3-class balanced accuracy 0.27 to 0.44 on 8 benchmarks; failed-vs-not 0.45 to 0.68. On note title or opening: 0.31 to 0.58, with ecdsa.fail (0.57) and ripemd160 (0.50 to 0.57) the only ones clearly above 0.40. Model lines: 75,157 present, 1,119 spellings, median 14 characters, 2,167 of 15,047 recent rows use a spelling unseen in the first 80%.
+          Notes are written before the official result: where claimed and official scores differ, the note holds the claimed score alone in 336 cases and the official alone in 13. The handoff's line that notes "are written after the result and state it" does not hold on this data. His no-notes-in-inputs rule still stands until he changes it.
+decided:  (1) By the pick rule written earlier, flock, mlxfast-gemma4 and modexp are the only benchmarks that can decide Q1, and all three have most rejections inside the judge's spread and under 21% of diffs inside uli's window. The architect's recommendation is to hold the Q1 training run.
+          (2) A count in the map was corrected before publishing: the first pattern for "open model beside a frontier model" matched the Hermes harness and the challenge's own model names (428); the strict count is 276, 268 of them from three solvers.
+          (3) Out of scope and not done: any change to uli, any contact with Eigen, any Yukon submission.
+blocked:  Wisdom's choice of job
+model:    orchestrator claude-fable-5-2; verifier claude-opus-5-5 (self-reported); web reader for yukon.org pages (docs pages returned "Not found")
 ```

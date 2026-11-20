@@ -20,11 +20,11 @@ Never written by anyone here: `~/Desktop/code/uli` (read-only, used as a tool), 
 
 - [x] Spec approved for Q1, four decisions recorded (2026-11-20)
 - [x] Census contract landed: `docs/specs/census-contract.md`
-- [ ] Failing census tests landed (C1 to C9)
-- [ ] Census implementation passes its tests, no test edits by the implementer
-- [ ] Live run: fetch, mirror, rows, table
-- [ ] Review: reviewer on the census diff, verifier on the table's claims
-- [ ] Checkpoint A: census table and pick shown to Wisdom, answer received
+- [x] Failing census tests landed (C1 to C9), 346 tests, then 12 regression tests
+- [x] Census implementation passes its tests, no test edits by the implementer (358 executed, 0 skipped)
+- [x] Live run: fetch, mirror, rows, table (`docs/reports/census-2026-11-20.md`)
+- [x] Review: reviewer on the census code (round 1, 4 in-scope findings fixed), verifier on the headline counts
+- [ ] Checkpoint A: reopened by Wisdom on 2026-11-20. The job itself is not settled. Map shown (`docs/reports/yukon-map-2026-11-20.html`); waiting for his choice of job before any dataset work
 - [ ] Dataset contract and failing tests (AT1)
 - [ ] Dataset builder passes
 - [ ] Base model eval on the test rows (AT2)
