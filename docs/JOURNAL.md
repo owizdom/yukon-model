@@ -230,3 +230,17 @@ decided:  (1) Validity is judged with one measured proof and no warm-up (122 s a
 blocked:  his decision on training time: the full run is about 20 hours on this Mac as it stands
 model:    orchestrator claude-fable-5-2; reviewer claude-fable-5-2; test-writer and implementer claude-sonnet-5-5 (self-reported)
 ```
+
+### 2026-11-20 · untrained arm judged (half of P6)
+
+```
+stack:    owizdom/edits, local only
+pr:       none
+did:      200 untrained answers saved; node stopped; the 60 fixed sites judged with flock's cargo build and flock's benchmark.sh (1 proof)
+files:    data/edits/flock/answers/base.jsonl, data/edits/flock/verdicts/base.jsonl, docs/JOURNAL.md
+evidence: verdicts: build_failed 59, valid 1 (score 287,674 at 1 proof), matches_real 0. flock-base checkout clean afterwards (`git status --porcelain --untracked-files=no` prints nothing).
+          The fast failures were checked by hand, not trusted: three were re-applied and rebuilt, each rc 101 in 0.09 to 0.19 s with rustc errors "this file contains an unclosed delimiter" or "unexpected closing delimiter". The untrained model's answers do not keep the brace structure of the code fragment they replace.
+decided:  this is the untrained arm's real result under the pre-set rule. Reading (architect's): much of any lift from training will be the model learning to return fragment-shaped code. That is a real requirement for an edit to apply, and it is also the format effect named in the spec's pre-mortem row 1, so the report must say so beside the primary.
+blocked:  his decision on training time
+model:    claude-fable-5-2 (orchestrator)
+```
