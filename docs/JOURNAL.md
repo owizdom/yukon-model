@@ -211,3 +211,22 @@ decided:  the secondary match rate is measured on 200 sites (the 60 judged plus 
 blocked:  Checkpoint B: his yes before any model load
 model:    test-writer and implementer claude-sonnet-5-5 (self-reported); orchestrator claude-fable-5-2
 ```
+
+### 2026-11-20 · his go, timed trial, review round 1 of edits, untrained arm started
+
+```
+stack:    owizdom/edits, local only
+pr:       none
+did:      on his "go": started hub and node from work/ copies on ports 18080 and 18081, ran the 12-row timed trial, did NOT start the full training run; fixed the reviewer's in-scope findings test-first; started the untrained arm
+files:    edits/report.py, tests/edits/test_report.py, scripts/propose_live.py, scripts/judge_live.py, data/edits/flock/answers/base.jsonl, docs/JOURNAL.md
+evidence: trial job trial-a (j-f6d0f492): 12 micro-steps, 3 updates, state succeeded, elapsedSeconds 368.5, so 30.7 s a row; losses 0.986, 0.984, 1.726; node log shows 56 "refusing training" lines in that time, reasons warningLowAvailable and swapping, pressure=2, availableBytes about 3.3 to 3.6 GB. An Android emulator (qemu, 1.9 GB) and several Claude sessions were running; none were stopped.
+          Projection at that rate: 2,332 row-passes take about 19.9 hours. Over the 9-hour limit told to him, so the full run was not started.
+          Reviewer (claude-fable-5-2, fresh context): 9,194 hunks checked against real file content, 0 mismatches; 0 test sites share a pair with training; all rows at or under 250 tokens under an independent template render; 33 of 41 mutants killed. In scope: (1) CONFIRMED the pass rule failed a difference of exactly 10 points because of float subtraction (12 against 18 of 60 gave 0.09999999999999998); (2) CONFIRMED tests did not pin the interval level or the pairing; (3) PLAUSIBLE a copied-back answer that loses indentation would count as valid.
+          Fix: 9 tests added (3 failed before the fix, for the float reason; a 90% interval mutant and an unpaired mutant each fail the new tests); report.py now decides the bar on integer counts. `uv run pytest | gt-tripwire`: "OK (pytest: 557 executed, 0 skipped)", exit 0 (orchestrator's run).
+          Finding 3, checked on the first 63 untrained answers: 0 equal the before text with all whitespace ignored, 10 fenced, 52 lost first-line indentation. No copy-backs so far, so the whitespace rule has not mattered yet; it is re-checked when tuned answers exist.
+decided:  (1) Validity is judged with one measured proof and no warm-up (122 s a candidate, measured). The 5-trial speed measure for valid edits runs afterwards if time allows. Decided before any verdict existed.
+          (2) The untrained arm's proposals and judging go ahead now: they are the same under every training choice left to him.
+          (3) Reviewer's out-of-scope items are follow-ups and are not fixed; one matters for P7: report.build takes the match rate from judged sites only.
+blocked:  his decision on training time: the full run is about 20 hours on this Mac as it stands
+model:    orchestrator claude-fable-5-2; reviewer claude-fable-5-2; test-writer and implementer claude-sonnet-5-5 (self-reported)
+```
