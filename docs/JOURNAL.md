@@ -161,3 +161,20 @@ decided:  (1) The "build the Model-line clean-up first" recommendation is withdr
 blocked:  his choice of path; a timing run on his Mac needs his yes
 model:    orchestrator claude-fable-5-2; verifier claude-opus-5-5 (self-reported)
 ```
+
+### 2026-11-20 · tinkering after his "make it useful" push (reference: github.com/Tufalabs/tufazip)
+
+```
+stack:    owizdom/census, local only
+pr:       none
+did:      read tufazip's README and tree (online transformer from a 4.3 MB offline prior, custom preprocessor, 1 GB to 105.39 MB); ran four one-off experiments on the saved data to look for a job that is useful on the 16 GB Mac with uli unchanged
+files:    explore/2026-11-20-tinker/{extract,screen,edits,edits_ctrl}.py, docs/JOURNAL.md
+evidence: all one-off, orchestrator only, no second party:
+          (1) Relabel to contender (promoted or within 1%) versus clearly bad (1% or more worse, or failed), linear model, time split, balanced accuracy, chance 0.50. flock: diff text 0.38 to 0.41, solver and board history plus diff size 0.71, both 0.72, refit online 0.74; at a threshold keeping 95% of contenders it flags 54% of 203 bad rows. modexp: text 0.72, history 0.68, both 0.74. flock-multi: 0.54 to 0.57 everywhere.
+          (2) Dense diff encoding (changed lines only, no headers): median tokens flock 2,122 to 1,341, flock-multi 4,051 to 2,565; rows within 200 tokens flock 356 to 1,036 of 3,021, flock-multi 491 to 1,181 of 4,028; modexp barely moves.
+          (3) Promoted commits as hunk-level before-to-after rows (git diff -U2): rows within 220 tokens: flock 4,560 of 8,495 hunks, flock-multi 3,366 of 6,462, lighter-prover 2,300 of 3,829, mlxfast-gemma4 1,478 of 2,695, mlxfast-challenge 1,031 of 1,933, qwen38-cuda 636 of 1,560. xz -9e conditional size of the last 20% of promoted hunks given the first 80%: 24% to 55% smaller than alone; given the same bytes from another challenge: 4% to 13% smaller.
+          (4) Control: future promoted added lines given past promoted edits versus the same bytes of past losing edits: flock 17% versus 10% smaller, mlxfast-gemma4 35% versus 28%, lighter-prover 29% versus 30%. Past promoted edits compress future losing lines about as well (18%, 32%, 22%).
+decided:  reading of the evidence (architect's): text does not separate winners from losers on any test so far, so the model should not be the judge. The work that fits the window with dense supervision is proposing small edits; the local benchmark run stays the judge. Not yet agreed by Wisdom. No uli change is involved.
+blocked:  his go; any training or local loop loads his Mac and needs his yes
+model:    claude-fable-5-2 (orchestrator)
+```
