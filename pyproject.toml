@@ -1,0 +1,20 @@
+[project]
+name = "yukon-model"
+version = "0.0.0"
+description = "A small open model trained to screen candidate changes on one Yukon benchmark"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tokenizers==0.22.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -rs"
+
+[tool.uv]
+package = false
