@@ -122,3 +122,13 @@ Live steps (the model endpoint, the Rust build, flock's harness) are driven by t
 | E-propose | section 7 with a fake `post` |
 | E-report | section 8: rates, the paired difference on hand-computed cases, the seed giving the same interval twice, the pass rule on both conditions, mismatched sites raising |
 | E-cli | section 9 end to end on a tiny mirror and tiny inputs, twice, with byte-identical outputs |
+
+## 11. Readings settled after the tests landed (2026-11-20)
+
+The tests in `tests/edits/` pin the readings the test-writer listed. Settled here:
+
+- `rows.select` returns a contiguous run from the end: it stops at the first row that would pass the budget.
+- `rows.write_sites` uses compact separators and `ensure_ascii=False`, like `write_dataset`.
+- `ROWS.json` keys: `base_commit`, `train_rows`, `train_tokens`, `epochs`, `budget_tokens`, `test_sites`, `dropped`, `rows_file_sha256`, `template_sha256`, `tokenizer_sha256`.
+- Judge-result files and proposal files are JSON lines with sorted keys.
+- Drop checks run in the order unchanged, empty after, too long, duplicate, seen in training.
