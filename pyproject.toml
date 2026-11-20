@@ -4,6 +4,7 @@ version = "0.0.0"
 description = "A small open model trained to screen candidate changes on one Yukon benchmark"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "jinja2==3.1.6",
     "tokenizers==0.22.2",
 ]
 
