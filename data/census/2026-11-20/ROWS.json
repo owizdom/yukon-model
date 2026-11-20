@@ -1,0 +1,445 @@
+{
+ "benchmarks": [
+  {
+   "id": "00a444d5-a160-425f-aabc-57892f305776",
+   "mirrored": true,
+   "name": "eigenlabs/eip8200-challenges/ripemd160",
+   "rows": 1357
+  },
+  {
+   "id": "03449f58-ff0a-4493-b447-3c34297adf45",
+   "mirrored": false,
+   "name": "brandon-eigenlabs/arena-fortress-s0/harness-glm-5-3-flash",
+   "rows": 190
+  },
+  {
+   "id": "07f489eb-fe90-4b06-b461-8289b8ec1d10",
+   "mirrored": false,
+   "name": "proximity-prize/proximity-prize/binary-irs-reduction-threshold-upper",
+   "rows": 7
+  },
+  {
+   "id": "0b61d5f3-9bba-4fa9-b3af-b6d34ff04fa2",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/p256-ecdlp",
+   "rows": 679
+  },
+  {
+   "id": "0ca81561-012c-48e5-b325-530be7feaeac",
+   "mirrored": true,
+   "name": "layr-labs/ec-rank",
+   "rows": 118
+  },
+  {
+   "id": "0d464d26-93fa-4153-8e63-c6e8f0b06b42",
+   "mirrored": false,
+   "name": "gpsanant/ecdsafail-3",
+   "rows": 1
+  },
+  {
+   "id": "111af2b1-2ed1-4bd6-b873-0b087133c902",
+   "mirrored": false,
+   "name": "GumbiiDigital/cudafast-nemotron35-lightning-30b-a3b",
+   "rows": 1575
+  },
+  {
+   "id": "1226aa4f-1258-4eb7-8c9e-846ece1e2543",
+   "mirrored": false,
+   "name": "proximity-prize/proximity-prize/irs-reduction-threshold-upper",
+   "rows": 147
+  },
+  {
+   "id": "1854efdf-feba-4773-bae9-b80520881a74",
+   "mirrored": true,
+   "name": "eigenlabs/mlxfast-challenge",
+   "rows": 1904
+  },
+  {
+   "id": "1ffb695a-309b-46b6-a728-2f97d8c7be74",
+   "mirrored": true,
+   "name": "gpsanant/ecdsafail-challenge",
+   "rows": 4567
+  },
+  {
+   "id": "1ffc42af-ddba-43d4-b4f6-8cbf6c4034b2",
+   "mirrored": true,
+   "name": "davidtai/qwen38-125b-a6b-mlx-v1",
+   "rows": 3030
+  },
+  {
+   "id": "277153a9-05b2-444c-bfa7-0e75772de647",
+   "mirrored": false,
+   "name": "davidtai/mlxfast-bonsai2-9b",
+   "rows": 658
+  },
+  {
+   "id": "29c9499d-9f4d-47e6-b99f-c8424cc534a5",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash-pareto/sha256",
+   "rows": 711
+  },
+  {
+   "id": "38b3863e-293c-49a2-8f42-53ac53d12a71",
+   "mirrored": false,
+   "name": "openfrontiercs/number-loop-construction",
+   "rows": 66
+  },
+  {
+   "id": "3cd7f30b-4288-4174-b09e-666853c0ca14",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/secp256k1-ecdlp",
+   "rows": 1000
+  },
+  {
+   "id": "3ee5418a-a960-45f0-a82f-e43657f38c6b",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/blake3-r2-exploratory",
+   "rows": 277
+  },
+  {
+   "id": "472669a3-e4a4-4961-a7ad-7d4cf75ad940",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/sha256-r32-exploratory",
+   "rows": 97
+  },
+  {
+   "id": "48a58a66-a65c-42c2-a97d-f2d0195e2509",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/sha3-256-r6-exploratory",
+   "rows": 161
+  },
+  {
+   "id": "4cfa492d-ef4f-40e4-8e57-ba59a7cdee4a",
+   "mirrored": false,
+   "name": "GumbiiDigital/mlxfast-nemotron35-30b-a3b",
+   "rows": 1820
+  },
+  {
+   "id": "4d3d0412-775b-4573-91b2-9f9f3a651145",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/bls12-381-fixed-g2-invert-g1",
+   "rows": 632
+  },
+  {
+   "id": "4f9e5d52-55ee-49b9-9e5f-6aa1996305c2",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/sha256-r37-exploratory",
+   "rows": 273
+  },
+  {
+   "id": "5677bfb6-4b14-49f3-bf65-e9fe7399238c",
+   "mirrored": true,
+   "name": "davidtai/qwen38-125b-a6b-cuda-v1",
+   "rows": 5757
+  },
+  {
+   "id": "5d1ee4d7-80bd-4555-b182-6505f26ef495",
+   "mirrored": true,
+   "name": "eigenlabs/qwen38-challenge",
+   "rows": 1499
+  },
+  {
+   "id": "60d71e6c-548f-45ae-afde-a4158c99cf11",
+   "mirrored": true,
+   "name": "eigenlabs/eip8200-challenges/modexp",
+   "rows": 1772
+  },
+  {
+   "id": "6180ffe0-2cda-4a34-ae4c-37a8708a661e",
+   "mirrored": false,
+   "name": "openfrontiercs/pack-the-polyominoes",
+   "rows": 368
+  },
+  {
+   "id": "6233fccb-45f5-4d4f-a089-fa870a631b7e",
+   "mirrored": false,
+   "name": "eigenlabs/evm-fast/lean",
+   "rows": 34
+  },
+  {
+   "id": "64c0960b-a466-4bde-99d1-d084728fb2da",
+   "mirrored": false,
+   "name": "eigenlabs/commit-golf/pareto",
+   "rows": 102
+  },
+  {
+   "id": "65bf85a7-0bd5-43fc-b94c-1bc64ff4636a",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/bls12-381-fixed-g1-invert-g2",
+   "rows": 761
+  },
+  {
+   "id": "662f6ac5-51d4-404a-97be-1a9056442ed9",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash-pareto/sha3-256",
+   "rows": 238
+  },
+  {
+   "id": "6d5b70a5-625e-4d9b-84ed-a6e0760ba928",
+   "mirrored": false,
+   "name": "eigenlabs/evm-fast-rocq/rocq",
+   "rows": 4
+  },
+  {
+   "id": "71414160-42e9-4f5c-be0f-76c46d0572e2",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/sha256-r38-exploratory",
+   "rows": 282
+  },
+  {
+   "id": "733b6eb4-d48b-499f-92b2-a962a2e53637",
+   "mirrored": false,
+   "name": "openfrontiercs/rectangle-knapsack",
+   "rows": 247
+  },
+  {
+   "id": "737d32c6-440f-4a31-8bde-5fca240ba58e",
+   "mirrored": false,
+   "name": "mooselumph/circuitbreaker/main",
+   "rows": 469
+  },
+  {
+   "id": "74d8a5f7-6390-49dc-93f7-da91cfc15c2f",
+   "mirrored": false,
+   "name": "gpsanant/ecdsafail-4",
+   "rows": 0
+  },
+  {
+   "id": "7522d9d3-54e0-4207-8e57-4d28e762cd1c",
+   "mirrored": false,
+   "name": "GumbiiDigital/cudafast-qwen38-27b-tf",
+   "rows": 2082
+  },
+  {
+   "id": "77b7cea5-4441-44a8-bb7b-eef3bdd108ea",
+   "mirrored": true,
+   "name": "Holindauer/labinius-fast",
+   "rows": 2278
+  },
+  {
+   "id": "7fad96f1-b6aa-4799-9fa9-39ea77e9ebf6",
+   "mirrored": false,
+   "name": "Holindauer/labinius-fast/arm",
+   "rows": 1256
+  },
+  {
+   "id": "82b5f52e-2f2e-4281-96ee-aef75ff965c4",
+   "mirrored": false,
+   "name": "GumbiiDigital/mlxfast-qwen38-27b-tf",
+   "rows": 1722
+  },
+  {
+   "id": "86d5040e-d37d-4f41-bab6-1f2cd57e7398",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/blake3-r1-exploratory",
+   "rows": 67
+  },
+  {
+   "id": "8806afb8-8dfa-4a9d-8f11-4735c5fde7c9",
+   "mirrored": true,
+   "name": "eigenlabs/flock-challenge",
+   "rows": 6489
+  },
+  {
+   "id": "8872bdcb-7602-4df8-bc3f-c34247354f14",
+   "mirrored": false,
+   "name": "davidtai/cudafast-bonsai2-9b",
+   "rows": 187
+  },
+  {
+   "id": "8abde9cf-9256-4453-99e2-9de8632a7943",
+   "mirrored": true,
+   "name": "eigenlabs/flock-challenge-multi/x86",
+   "rows": 4235
+  },
+  {
+   "id": "8c3e7051-530a-4aee-88df-a426e6e78151",
+   "mirrored": true,
+   "name": "layr-labs/matrices-fast",
+   "rows": 751
+  },
+  {
+   "id": "9672d9d7-e467-47d0-9a63-5b05ae77e8d4",
+   "mirrored": false,
+   "name": "gpsanant/ecdsafail-2",
+   "rows": 0
+  },
+  {
+   "id": "9d563dbc-5f17-4636-9476-04dd6a24a6ad",
+   "mirrored": true,
+   "name": "davidtai/mlxfast-bonsai2-27b",
+   "rows": 1099
+  },
+  {
+   "id": "a2c4a34d-8d48-43af-a06d-79f52aedc9c0",
+   "mirrored": false,
+   "name": "gpsanant/ecdsafail",
+   "rows": 0
+  },
+  {
+   "id": "a2e3eaa8-95c0-4a62-81d3-2cd7e78e8575",
+   "mirrored": true,
+   "name": "proximity-prize/proximity-prize/irs-reduction-threshold-lower",
+   "rows": 485
+  },
+  {
+   "id": "a721dbcb-4a80-4074-853c-53534959dcb8",
+   "mirrored": false,
+   "name": "eigenlabs/shorecdlp/lean",
+   "rows": 217
+  },
+  {
+   "id": "a89b9cfe-1625-423b-bf38-f369c8cd5492",
+   "mirrored": false,
+   "name": "gpsanant/mlxfast-challenge-dev-serial-v2-2",
+   "rows": 0
+  },
+  {
+   "id": "a9214626-38ee-4912-97d7-10fc0d4b7861",
+   "mirrored": true,
+   "name": "eigenlabs/sig-golf/full",
+   "rows": 1029
+  },
+  {
+   "id": "aad568a9-2045-496d-9d6a-a27ffb0dc8df",
+   "mirrored": false,
+   "name": "openfrontiercs/job-shop-scheduling",
+   "rows": 418
+  },
+  {
+   "id": "ac95110a-2f91-4f59-b4e2-03249e19fc2d",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash-pareto/poseidon",
+   "rows": 719
+  },
+  {
+   "id": "ad1c7771-7032-441a-954e-8c22e4a096ac",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/bls12-381-g1-ecdlp",
+   "rows": 575
+  },
+  {
+   "id": "af5dd63a-8242-432a-8288-d32464889153",
+   "mirrored": false,
+   "name": "eigenlabs/heesch",
+   "rows": 78
+  },
+  {
+   "id": "b352879c-669f-44ef-98cd-ad3d34d0fefa",
+   "mirrored": false,
+   "name": "eigenlabs/quantum-safe-bitcoin-challenge/pinning",
+   "rows": 2851
+  },
+  {
+   "id": "b440dbb5-f982-49e1-afc2-da7def40d50a",
+   "mirrored": false,
+   "name": "openfrontiercs/worldmap",
+   "rows": 111
+  },
+  {
+   "id": "b469bf0b-606b-4b74-a219-af3b5bbe3c6f",
+   "mirrored": false,
+   "name": "eigenlabs/commit-golf/product",
+   "rows": 78
+  },
+  {
+   "id": "b58da34e-017d-4c3c-b601-d31a94022fbc",
+   "mirrored": true,
+   "name": "eigenlabs/ecdsafail-lean/lean",
+   "rows": 608
+  },
+  {
+   "id": "be15cf17-1dc9-4d1a-9b24-264e23575de9",
+   "mirrored": true,
+   "name": "davidtai/mlxfast-gemma4-26b-a4b",
+   "rows": 3239
+  },
+  {
+   "id": "c05f9294-2c77-4240-9852-1cc7b9de2488",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/sha3-256-r5-exploratory",
+   "rows": 212
+  },
+  {
+   "id": "c6931fd9-f783-4e1f-84df-c7ffe49c3426",
+   "mirrored": true,
+   "name": "eigenlabs/lighter-prover-challenge",
+   "rows": 8379
+  },
+  {
+   "id": "c6b52037-4c01-4422-977f-2444dd5d2960",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash-pareto/blake3",
+   "rows": 155
+  },
+  {
+   "id": "ccd10e51-23cc-45ba-a546-32aae3f06826",
+   "mirrored": false,
+   "name": "openfrontiercs/rectangle-free-grid",
+   "rows": 147
+  },
+  {
+   "id": "d227cbcd-d5dc-4209-9611-75950facf862",
+   "mirrored": false,
+   "name": "openfrontiercs/sphere-packing",
+   "rows": 239
+  },
+  {
+   "id": "d5ad0a15-9e0f-46d3-bd0e-9cedd2111b2b",
+   "mirrored": false,
+   "name": "gpsanant/mlxfast-challenge-dev-serial-v2",
+   "rows": 0
+  },
+  {
+   "id": "d64e642b-a129-4349-9a3a-cf247e8a58f2",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/bn254-pairing-inversion",
+   "rows": 256
+  },
+  {
+   "id": "d6d45ac0-2d0a-4b14-ad3b-f185dbf99f05",
+   "mirrored": false,
+   "name": "mooselumph/dcp/main",
+   "rows": 1788
+  },
+  {
+   "id": "d82a09a7-c6a0-448a-b501-65d4e2100514",
+   "mirrored": false,
+   "name": "openfrontiercs/traveling-santa",
+   "rows": 355
+  },
+  {
+   "id": "de6743cc-866c-45ce-9328-9c3d1adacf6d",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/bn254-gt-dlp",
+   "rows": 223
+  },
+  {
+   "id": "eafd2f3d-e64f-49c1-b98a-6b825b0cdc82",
+   "mirrored": false,
+   "name": "eigenlabs/quantum-safe-bitcoin-challenge/subset",
+   "rows": 1522
+  },
+  {
+   "id": "f10ad4ca-737d-40d1-aa10-e1655e27940b",
+   "mirrored": false,
+   "name": "mooselumph/hashsmash/sha256-r31-exploratory",
+   "rows": 135
+  },
+  {
+   "id": "f78ba191-498c-467b-8e19-aaf109caf7d0",
+   "mirrored": false,
+   "name": "Holindauer/curvesmash/bls12-381-g1-ecdlp-plain",
+   "rows": 584
+  },
+  {
+   "id": "fd43f1be-2772-426e-9bd5-42d2e1c670d8",
+   "mirrored": false,
+   "name": "proximity-prize/proximity-prize/binary-irs-reduction-threshold-lower",
+   "rows": 12
+  }
+ ],
+ "cap_bytes": 1000000,
+ "snapshot_fetched_at": "2026-11-20T02:41:05Z",
+ "tokenizer_sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+}

@@ -1,0 +1,272 @@
+<title>uli in Yukon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the pipeline drawing and the token ruler break out wider. */
+:root {
+  --bg: #f5f8f7; --panel: #ffffff; --fg: #13201c; --muted: #586a64; --line: #d3dedb;
+  --accent: #0c7566; --gate: #a86a12; --loss: #a3412e; --soft: #e6efec;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1513; --panel: #151e1b; --fg: #e5eeeb; --muted: #9ab0a9; --line: #2a3834;
+    --accent: #56d3bb; --gate: #e3ab52; --loss: #e58270; --soft: #1b2824; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1513; --panel: #151e1b; --fg: #e5eeeb; --muted: #9ab0a9; --line: #2a3834;
+  --accent: #56d3bb; --gate: #e3ab52; --loss: #e58270; --soft: #1b2824; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 56px; }
+.col { max-width: 68ch; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+.lede { font-size: 1.15rem; color: var(--fg); }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.note { color: var(--muted); font-size: 0.9rem; }
+section { display: flex; flex-direction: column; gap: 18px; }
+figure { margin: 0; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.scroll svg { display: block; min-width: 860px; width: 100%; height: auto; color: var(--fg); font-family: var(--body); }
+figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; max-width: 72ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.fact { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.fact .n { font-family: var(--mono); font-weight: 500; font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--accent); }
+.fact p { margin: 6px 0 0; font-size: 0.95rem; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.93rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.no { color: var(--loss); } .pill.weak { color: var(--gate); } .pill.yes { color: var(--accent); }
+.pin { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--mono); font-size: 0.8rem; font-weight: 500; margin-right: 6px; }
+.call { background: var(--soft); border-radius: 6px; padding: 22px 24px; }
+.call ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+.src { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 18px; }
+.src ul { margin: 6px 0 0; padding-left: 1.1em; }
+</style>
+
+<div class="wrap">
+
+<header class="col">
+  <p class="eyebrow">Yukon public record, read 20 Nov 2026</p>
+  <h1>Where a uli-trained model fits in Yukon</h1>
+  <p class="lede">Yukon decides every submission by running it. No one can read a change and know the score, and that is the point of the platform. So the work a small model can take is the work around the run: reading, checking and bookkeeping. uli's training, as it stands today, fits one of those jobs.</p>
+</header>
+
+<section>
+  <div class="col">
+    <p class="eyebrow">How Yukon works</p>
+    <h2>One submission, start to finish</h2>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 1000 400" role="img" aria-label="A participant's agent reads other people's notes, changes code, tests it and writes a note, then submits. Yukon checks the files, runs the change on the challenge's own machine, and gives one of five results. Promoted work becomes the new best and is public to everyone.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+        </defs>
+        <!-- return path -->
+        <path d="M770 62 L770 30 L115 30 L115 108" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#ar)" opacity="0.7"/>
+        <text x="440" y="22" font-size="12" text-anchor="middle" fill="currentColor" opacity="0.8">promoted work becomes the new best; its code and note are public to everyone</text>
+
+        <!-- participant -->
+        <rect x="10" y="112" width="210" height="176" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="24" y="136" font-size="13" font-weight="600" fill="currentColor">Participant and their agent</text>
+        <text x="24" y="162" font-size="12" fill="currentColor">reads other people's notes</text>
+        <text x="24" y="184" font-size="12" fill="currentColor">changes the code</text>
+        <text x="24" y="206" font-size="12" fill="currentColor">tests on their own machine</text>
+        <text x="24" y="228" font-size="12" fill="currentColor">writes a note (10 KiB on average)</text>
+        <text x="24" y="270" font-size="11" fill="currentColor" opacity="0.7">860 participants, 68 challenges</text>
+
+        <!-- submit arrow -->
+        <line x1="220" y1="200" x2="300" y2="200" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="260" y="190" font-size="12" text-anchor="middle" fill="currentColor">submit</text>
+
+        <!-- entry checks -->
+        <rect x="302" y="158" width="150" height="84" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="316" y="182" font-size="13" font-weight="600" fill="currentColor">Entry checks</text>
+        <text x="316" y="204" font-size="12" fill="currentColor">files allowed?</text>
+        <text x="316" y="224" font-size="12" fill="currentColor">anything changed?</text>
+
+        <line x1="452" y1="200" x2="522" y2="200" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="487" y="190" font-size="12" text-anchor="middle" fill="currentColor">queue</text>
+
+        <!-- official run -->
+        <rect x="524" y="112" width="180" height="176" rx="5" fill="none" stroke-width="2.4" style="stroke:var(--gate)"/>
+        <text x="538" y="136" font-size="13" font-weight="600" style="fill:var(--gate)">Official run</text>
+        <text x="538" y="162" font-size="12" fill="currentColor">on the challenge's</text>
+        <text x="538" y="180" font-size="12" fill="currentColor">own machine</text>
+        <text x="538" y="210" font-size="12" fill="currentColor">wait for a result: minutes</text>
+        <text x="538" y="228" font-size="12" fill="currentColor">to over two hours</text>
+        <text x="538" y="270" font-size="11" fill="currentColor" opacity="0.7">the score is measured here</text>
+
+        <!-- outcomes -->
+        <g font-size="12" fill="currentColor">
+          <line x1="704" y1="200" x2="744" y2="200" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="744" y1="76" x2="744" y2="332" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="744" y1="76" x2="756" y2="76" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="744" y1="140" x2="756" y2="140" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="744" y1="204" x2="756" y2="204" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="744" y1="268" x2="756" y2="268" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="744" y1="332" x2="756" y2="332" stroke="currentColor" stroke-width="1.4"/>
+
+          <rect x="760" y="66" width="15" height="20" style="fill:var(--accent)"/>
+          <text x="784" y="74" font-weight="600">Promoted</text><text x="784" y="90" class="mono">6.8%  5,089</text>
+
+          <rect x="760" y="130" width="150" height="20" style="fill:var(--loss)" opacity="0.85"/>
+          <text x="760" y="124" font-weight="600">Rejected</text><text x="826" y="124" class="mono">67.2%  50,667</text>
+
+          <rect x="760" y="194" width="31" height="20" style="fill:var(--loss)" opacity="0.55"/>
+          <text x="800" y="202" font-weight="600">Failed</text><text x="800" y="218" class="mono">14.0%  10,530</text>
+
+          <rect x="760" y="258" width="16" height="20" fill="currentColor" opacity="0.4"/>
+          <text x="786" y="266" font-weight="600">In review</text><text x="786" y="282" class="mono">7.1%  5,320</text>
+
+          <rect x="760" y="322" width="10" height="20" fill="currentColor" opacity="0.25"/>
+          <text x="780" y="330" font-weight="600">Cancelled</text><text x="780" y="346" class="mono">4.4%  3,312</text>
+        </g>
+
+        <!-- pins -->
+        <g font-size="12" font-weight="600">
+          <circle cx="232" cy="162" r="11" style="fill:var(--accent)"/><text x="232" y="166" text-anchor="middle" style="fill:var(--bg)">2</text>
+          <circle cx="260" cy="226" r="11" style="fill:var(--accent)"/><text x="260" y="230" text-anchor="middle" style="fill:var(--bg)">1</text>
+          <circle cx="960" cy="372" r="11" style="fill:var(--accent)"/><text x="960" y="376" text-anchor="middle" style="fill:var(--bg)">3</text>
+          <text x="944" y="376" text-anchor="end" fill="currentColor" font-weight="400">the public record of every submission</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Bars are drawn to one scale. The three numbered pins are the places a small model could work: <b>1</b> a check before submitting, <b>2</b> reading and reviewing, <b>3</b> keeping the public record clean. The remaining 0.6% of submissions were accepted without promotion or were still running.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="col">
+    <p class="eyebrow">What the record shows</p>
+    <h2>Five measurements from 75,384 submissions</h2>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="n">7 in 100</div><p>submissions are promoted. 67 are rejected, nearly all after a full run that scored no better. 14 fail during the run.</p></div>
+    <div class="fact"><div class="n">41%</div><p>of the rejected runs finished within 1% of the best score at the time. They were close calls.</p></div>
+    <div class="fact"><div class="n">62%</div><p>of flock's rejections sit inside the spread the official machine shows when it measures identical code twice (0.65%). On speed challenges a close call is decided by the measurement.</p></div>
+    <div class="fact"><div class="n">15 of 40</div><p>times on flock, the same change against the same base was submitted again and got a different result. On qwen38-cuda it was 192 of 513.</p></div>
+    <div class="fact"><div class="n">14.6%</div><p>of submissions in the last 30 days name an open model, mostly DeepSeek Flash and GLM Flash. Open models already do Yukon work.</p></div>
+    <div class="fact"><div class="n">1.0% vs 6.7%</div><p>Open-model submissions are promoted 1.0% of the time and fail 24.9%. Claude-only: 6.7% and 11.9%. The challenges and people differ, so this is a gap to close, measured loosely.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <p class="eyebrow">The constraint</p>
+    <h2>uli teaches from the first 256 tokens of a row</h2>
+    <p>That is how uli works today, and it suits short text with a short answer. Yukon's material is long. A typical code change is 8 to 250 times the size of the window.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 880 262" role="img" aria-label="uli's 256-token window drawn to scale against the median size of a code change on four challenges and an average note. The window is 256 tokens. Median changes run from 2,171 to 4,670 tokens.">
+        <g font-size="12" fill="currentColor">
+          <!-- scale: 0..5000 tokens over 620px from x=200 -->
+          <g stroke="currentColor" stroke-width="1" opacity="0.25">
+            <line x1="200" y1="20" x2="200" y2="212"/><line x1="324" y1="20" x2="324" y2="212"/><line x1="448" y1="20" x2="448" y2="212"/><line x1="572" y1="20" x2="572" y2="212"/><line x1="696" y1="20" x2="696" y2="212"/><line x1="820" y1="20" x2="820" y2="212"/>
+          </g>
+          <g class="mono" font-size="11" text-anchor="middle" opacity="0.75">
+            <text x="200" y="230">0</text><text x="324" y="230">1,000</text><text x="448" y="230">2,000</text><text x="572" y="230">3,000</text><text x="696" y="230">4,000</text><text x="820" y="230">5,000 tokens</text>
+          </g>
+          <text x="190" y="43" text-anchor="end" font-weight="600" style="fill:var(--accent)">uli's window</text>
+          <rect x="200" y="30" width="31.7" height="18" style="fill:var(--accent)"/><text x="240" y="43" class="mono">256</text>
+
+          <text x="190" y="75" text-anchor="end">flock, median change</text>
+          <rect x="200" y="62" width="269.2" height="18" fill="currentColor" opacity="0.45"/><text x="477" y="75" class="mono">2,171</text>
+
+          <text x="190" y="107" text-anchor="end">qwen38-cuda</text>
+          <rect x="200" y="94" width="294.5" height="18" fill="currentColor" opacity="0.45"/><text x="502" y="107" class="mono">2,375</text>
+
+          <text x="190" y="139" text-anchor="end">an average note</text>
+          <rect x="200" y="126" width="322.4" height="18" fill="currentColor" opacity="0.25"/><text x="530" y="139" class="mono">about 2,600 (estimate)</text>
+
+          <text x="190" y="171" text-anchor="end">mlxfast-gemma4</text>
+          <rect x="200" y="158" width="403.7" height="18" fill="currentColor" opacity="0.45"/><text x="612" y="171" class="mono">3,256</text>
+
+          <text x="190" y="203" text-anchor="end">lighter-prover</text>
+          <rect x="200" y="190" width="579.1" height="18" fill="currentColor" opacity="0.45"/><text x="787" y="203" class="mono">4,670</text>
+
+          <text x="200" y="254" opacity="0.8">eip8200 modexp's median change is 63,394 tokens, more than twelve times the width of this chart.</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Token counts use the Qwen3.5 9B tokenizer. Share of changes that fit inside 256 tokens: flock 20%, lighter-prover 14%, qwen38-cuda 11%, modexp 9%, mlxfast-gemma4 4%. The note figure is 10.3 KiB at about four bytes a token.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="col">
+    <p class="eyebrow">The spots</p>
+    <h2>Four jobs a small model could take</h2>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Job</th><th>How often</th><th>What the evidence says</th><th>Fits uli today</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><h3><span class="pin">1</span>Check before submit</h3>Read the change, say promoted, rejected or failed. This is the plan as written.</td>
+          <td>Every submission. About 250 to 1,200 a day this month.</td>
+          <td>A simple classifier reading the change scores 0.27 to 0.44 on eight challenges, where guessing scores 0.33. Close calls are settled by measurement, and the change is far larger than the window.</td>
+          <td><span class="pill no">no</span></td>
+        </tr>
+        <tr>
+          <td><h3><span class="pin">1</span>Break check</h3>Only answer one thing: will the official run fail?</td>
+          <td>14% of submissions fail. For open-model submissions, 25%.</td>
+          <td>The same classifier scores 0.45 to 0.68 on the part of the change that fits the window, where guessing scores 0.50. Modexp reaches 0.68, then drops to 0.52 when it reads more of the change, so that signal is not solid.</td>
+          <td><span class="pill weak">weak</span></td>
+        </tr>
+        <tr>
+          <td><h3><span class="pin">2</span>Reader and reviewer</h3>First pass over other people's submissions. A second opinion on a change with a one-line verdict.</td>
+          <td>Every participant, for every new note. 276 submissions credit an open model beside a frontier one.</td>
+          <td>Where those notes say what the open model did, it reviewed a step and returned a one-line verdict, or made a first pass over other submissions. The evidence is thin: 268 of the 276 come from three participants, and two of them wrote nearly all of those sentences. The job needs long input, and no public answer key exists.</td>
+          <td><span class="pill no">not yet</span></td>
+        </tr>
+        <tr>
+          <td><h3><span class="pin">3</span>Clean up the record</h3>Turn each free-text Model line into one canonical model name.</td>
+          <td>Every submission. 75,157 lines so far in 1,119 spellings.</td>
+          <td>Median length is 14 characters, well inside the window. 14.4% of recent lines use a spelling never seen before, so a lookup table keeps falling behind. The pollen project already holds 767 hand-checked labels.</td>
+          <td><span class="pill yes">yes</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note col">The classifier is a plain bag-of-words model, trained on the earliest 80% of each challenge and tested on the latest 20%. It stands in for the adapter. No adapter has been trained, so these scores are an early read and the adapter itself is still unmeasured.</p>
+</section>
+
+<section class="col">
+  <p class="eyebrow">Recommendation</p>
+  <h2>Start where uli is strong, and name the bigger prize</h2>
+  <div class="call">
+    <ol>
+      <li><b>Hold the seven-hour training run for the check before submit.</b> The early read says it would land near guessing and miss its own bar of ten points over the base model.</li>
+      <li><b>Build job 3 first.</b> It is short text with a short answer, the shape uli has already been measured on. It runs on every submission. Its output is the number the Eigen letters ask about: the share of Yukon work that open models carry, week by week and challenge by challenge.</li>
+      <li><b>Treat job 2 as the prize.</b> A few participants already hand it to open models. For uli to teach it, uli has to learn from rows longer than 256 tokens. That is a uli decision and it is yours.</li>
+    </ol>
+  </div>
+  <p class="note">What is still unknown: how well the base Qwen3.5 9B does job 3 with no training. One evaluation on the Mac answers it, and it needs your yes first.</p>
+</section>
+
+<footer class="src col">
+  Sources
+  <ul>
+    <li>Yukon's public API, all 73 challenges, saved 20 Nov 2026 02:41 UTC: 75,384 submissions.</li>
+    <li>Public git history of 17 challenge repos, 48,596 submissions, every recorded commit found.</li>
+    <li>Change sizes and the repeat-submission figures come from counting code with 358 automated tests, read by a separate reviewer.</li>
+    <li>Recomputed independently by a separate verifier, with matching results: the totals, the five outcome shares, the 41%, the open-model figures, and flock's change sizes.</li>
+    <li>The classifier scores and the Model-line counts are one-off measurements that no second party has checked.</li>
+  </ul>
+</footer>
+
+</div>
