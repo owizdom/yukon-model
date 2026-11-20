@@ -1,0 +1,18 @@
+{
+  "base_commit": "8b3e50914217ad540c0bcbb8be7f43608fe160cd",
+  "budget_tokens": 400000,
+  "dropped": {
+    "duplicate": 743,
+    "empty_after": 0,
+    "seen_in_training": 26,
+    "too_long": 4826,
+    "unchanged": 0
+  },
+  "epochs": 2,
+  "rows_file_sha256": "88f47566c6efaa530607de6fb26ef8c7036f710a3d71e50565e39c64caac34b4",
+  "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "test_sites": 781,
+  "tokenizer_sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+  "train_rows": 1166,
+  "train_tokens": 199799
+}

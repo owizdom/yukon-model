@@ -196,3 +196,18 @@ decided:  (1) Spec 0002 section 3 now refuses the claim that winners teach more 
 blocked:  none; Checkpoint B precedes any model load
 model:    claude-fable-5-2 (orchestrator)
 ```
+
+### 2026-11-20 · edits code landed, flock smoke passed (P4), rows built, Checkpoint B reached
+
+```
+stack:    owizdom/edits, local only
+pr:       none
+did:      test-writer wrote 190 tests, implementer wrote edits/, orchestrator ran the suite, flock's setup and smoke, and the real rows build; reviewer dispatched
+files:    edits/*.py, tests/edits/*, data/edits/flock/{train.jsonl,sites.jsonl,ROWS.json,judged-sites.json}, docs/specs/edits-contract.md
+evidence: `uv run pytest | gt-tripwire`: "OK (pytest: 548 executed, 0 skipped)", exit 0 (orchestrator's run).
+          flock at 8b3e509: setup.sh exit 0 in 521 s (installed Rust 1.97.0); smoke with 1 warm-up and 3 measured proofs: "Trusted verification: passed", score 134,801, 230 s; one candidate with a one-line source change, 1 proof: build "Finished in 1m 46s", verification passed, 122 s in total.
+          rows: 1,166 training rows, 199,799 tokens an epoch, 399,598 over 2 epochs; dropped too_long 4,826, duplicate 743, seen_in_training 26; 781 test sites, 406 whose before text occurs exactly once in the base commit, from 50 of 62 test commits; 60 drawn with random.Random(0) and saved before any model answer exists.
+decided:  the secondary match rate is measured on 200 sites (the 60 judged plus 140 more from the same seeded order), not all 781, to keep generation near half an hour an arm.
+blocked:  Checkpoint B: his yes before any model load
+model:    test-writer and implementer claude-sonnet-5-5 (self-reported); orchestrator claude-fable-5-2
+```
