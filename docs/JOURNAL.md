@@ -140,3 +140,24 @@ decided:  (1) By the pick rule written earlier, flock, mlxfast-gemma4 and modexp
 blocked:  Wisdom's choice of job
 model:    orchestrator claude-fable-5-2; verifier claude-opus-5-5 (self-reported); web reader for yukon.org pages (docs pages returned "Not found")
 ```
+
+### 2026-11-20 · map revision after an outside review, second verifier pass, and the laptop question
+
+```
+stack:    owizdom/census, local only
+pr:       none
+did:      Wisdom pasted a review of the map; fixed its two slips, had the unverified figures recomputed, withdrew one recommendation, added a fifth spot; answered his question on training long rows on the 16 GB Mac
+files:    docs/reports/yukon-map-2026-11-20.html, explore/2026-11-20-map/probe_small.py, docs/JOURNAL.md
+evidence: verifier 2 (claude-opus-5-5, own scripts): Model lines 75,157 with a value; late rows unseen exact 2,167 of 15,047, after normalising 1,694 of 15,047; flock identical-input groups 40 with 15 mixed, qwen38-cuda 513 with 192; spread p90 and rejected within it: flock 0.0065, 3,414 of 5,533; gemma4 0.0084, 1,348 of 2,129; modexp 0.0041, 545 of 948; test windows flock 144/1002/62, gemma4 44/444/78, modexp 97/184/33; mixed frontier and open model lines 276 (146, 87, 35 for the top three solvers). All match the first computation.
+          Verifier's own classifier (word TF-IDF, logistic regression, time split): 3-class on the first 900 characters flock 0.41, modexp 0.48, gemma4 0.34; on 20,000 characters 0.37, 0.37, 0.36; failed-vs-rest 0.54, 0.69, 0.48. Permutation nulls put flock and modexp above chance and gemma4 at chance.
+          Verifier found 16,080 Model values with a trailing carriage return under Python's `$`; distinct spellings are 1,010 with CR treated as a line end, 1,119 without.
+          Orchestrator, one source: flock changes within 256 tokens: 1,200, of which 51 promoted, 1,132 rejected, 17 failed; probe on those at chance (0.33).
+          uli, read-only: Qwen3.5 9B config has 32 layers, 24 linear_attention and 8 full_attention, hidden 4096; uli docs/architecture/trainer.md: forward pieces keep each sublayer's output, backward pieces recompute one sublayer inside a vjp; uli Trainer.swift:299 calls layerwiseSublayer with no cache while the vendor Qwen35.swift layer code takes cache and state arguments; uli docs/JOURNAL.md:131-136 exploratory profile: eval forward 1.76 s at 256 tokens, full micro-step 32 to 49 s at 256 tokens.
+decided:  (1) The "build the Model-line clean-up first" recommendation is withdrawn: after normalising, the unseen lines are new model names, and the job moves almost no work to the engine.
+          (2) The hold on the outcome check now rests on window fit, measurement spread and the class mix of small changes; the classifier is supporting evidence only.
+          (3) A fifth spot was added as the architect's idea: a Yukon challenge whose official run is a uli training job. Not validated; needs the Yukon team; contact is his.
+          (4) For long rows on the 16 GB Mac the architect proposed "read long, learn short": forward over the whole row, backward over the last tokens from the saved cache. A uli change, his to make; all speeds are estimates from uli's notes.
+          Follow-up, not fixed (out of the census contract's tested scope): `records.model_line` keeps a trailing carriage return, which inflates the distinct-spelling tally.
+blocked:  his choice of path; a timing run on his Mac needs his yes
+model:    orchestrator claude-fable-5-2; verifier claude-opus-5-5 (self-reported)
+```

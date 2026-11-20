@@ -60,7 +60,7 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 <header class="col">
   <p class="eyebrow">Yukon public record, read 20 Nov 2026</p>
   <h1>Where a uli-trained model fits in Yukon</h1>
-  <p class="lede">Yukon decides every submission by running it. No one can read a change and know the score, and that is the point of the platform. So the work a small model can take is the work around the run: reading, checking and bookkeeping. uli's training, as it stands today, fits one of those jobs.</p>
+  <p class="lede">Yukon decides every submission by running it. No one can read a change and know the score, and that is the point of the platform. So the work a small model can take is the work around the run: reading, checking and bookkeeping. On the participant's side, none of that work fits uli as it stands today. The one place uli does fit is the run itself, as a new kind of challenge.</p>
 </header>
 
 <section>
@@ -85,7 +85,7 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
         <text x="24" y="184" font-size="12" fill="currentColor">changes the code</text>
         <text x="24" y="206" font-size="12" fill="currentColor">tests on their own machine</text>
         <text x="24" y="228" font-size="12" fill="currentColor">writes a note (10 KiB on average)</text>
-        <text x="24" y="270" font-size="11" fill="currentColor" opacity="0.7">860 participants, 68 challenges</text>
+        <text x="24" y="270" font-size="11" fill="currentColor" opacity="0.7">860 participants, 68 active challenges</text>
 
         <!-- submit arrow -->
         <line x1="220" y1="200" x2="300" y2="200" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
@@ -139,19 +139,20 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
         <g font-size="12" font-weight="600">
           <circle cx="232" cy="162" r="11" style="fill:var(--accent)"/><text x="232" y="166" text-anchor="middle" style="fill:var(--bg)">2</text>
           <circle cx="260" cy="226" r="11" style="fill:var(--accent)"/><text x="260" y="230" text-anchor="middle" style="fill:var(--bg)">1</text>
+          <circle cx="718" cy="130" r="11" style="fill:var(--accent)"/><text x="718" y="134" text-anchor="middle" style="fill:var(--bg)">4</text>
           <circle cx="960" cy="372" r="11" style="fill:var(--accent)"/><text x="960" y="376" text-anchor="middle" style="fill:var(--bg)">3</text>
           <text x="944" y="376" text-anchor="end" fill="currentColor" font-weight="400">the public record of every submission</text>
         </g>
       </svg>
     </div>
-    <figcaption>Bars are drawn to one scale. The three numbered pins are the places a small model could work: <b>1</b> a check before submitting, <b>2</b> reading and reviewing, <b>3</b> keeping the public record clean. The remaining 0.6% of submissions were accepted without promotion or were still running.</figcaption>
+    <figcaption>Bars are drawn to one scale. The four numbered pins are the places looked at below: <b>1</b> a check before submitting, <b>2</b> reading and reviewing, <b>3</b> keeping the public record clean, <b>4</b> the official run itself. 68 of the 73 listed challenges have at least one submission. The remaining 0.6% of submissions were accepted without promotion or were still running.</figcaption>
   </figure>
 </section>
 
 <section>
   <div class="col">
     <p class="eyebrow">What the record shows</p>
-    <h2>Five measurements from 75,384 submissions</h2>
+    <h2>Six measurements from 75,384 submissions</h2>
   </div>
   <div class="facts">
     <div class="fact"><div class="n">7 in 100</div><p>submissions are promoted. 67 are rejected, nearly all after a full run that scored no better. 14 fail during the run.</p></div>
@@ -209,7 +210,7 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 <section>
   <div class="col">
     <p class="eyebrow">The spots</p>
-    <h2>Four jobs a small model could take</h2>
+    <h2>Five places uli could sit</h2>
   </div>
   <div class="tablebox">
     <table>
@@ -218,13 +219,13 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
         <tr>
           <td><h3><span class="pin">1</span>Check before submit</h3>Read the change, say promoted, rejected or failed. This is the plan as written.</td>
           <td>Every submission. About 250 to 1,200 a day this month.</td>
-          <td>A simple classifier reading the change scores 0.27 to 0.44 on eight challenges, where guessing scores 0.33. Close calls are settled by measurement, and the change is far larger than the window.</td>
+          <td>A simple classifier reading the change scores 0.34 to 0.48 on the three challenges that can be tested, where guessing scores 0.33. It is clear of guessing on flock and modexp and no better than guessing on mlxfast-gemma4. Reading far more of the change did not help. Close calls are settled by measurement.</td>
           <td><span class="pill no">no</span></td>
         </tr>
         <tr>
           <td><h3><span class="pin">1</span>Break check</h3>Only answer one thing: will the official run fail?</td>
           <td>14% of submissions fail. For open-model submissions, 25%.</td>
-          <td>The same classifier scores 0.45 to 0.68 on the part of the change that fits the window, where guessing scores 0.50. Modexp reaches 0.68, then drops to 0.52 when it reads more of the change, so that signal is not solid.</td>
+          <td>The same classifier scores 0.48 to 0.69, where guessing scores 0.50. Modexp reaches 0.69, and that seems to come from which file appears first in the change, not from the code. Flock is marginal and mlxfast-gemma4 is at guessing.</td>
           <td><span class="pill weak">weak</span></td>
         </tr>
         <tr>
@@ -235,27 +236,34 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
         </tr>
         <tr>
           <td><h3><span class="pin">3</span>Clean up the record</h3>Turn each free-text Model line into one canonical model name.</td>
-          <td>Every submission. 75,157 lines so far in 1,119 spellings.</td>
-          <td>Median length is 14 characters, well inside the window. 14.4% of recent lines use a spelling never seen before, so a lookup table keeps falling behind. The pollen project already holds 767 hand-checked labels.</td>
-          <td><span class="pill yes">yes</span></td>
+          <td>Every submission: 75,157 lines so far in 1,010 spellings. That is a few hundred very short requests a day.</td>
+          <td>The text fits the window easily, at 14 characters for the median line. But after simple cleanup 11.3% of recent lines are still new, and they are new because the models are new: Claude Fable 5.2, Ling 3.1 Flash, GPT 6.2 Astra. A model trained last month cannot know those names, and plain rules handle the rest. It would show the pipeline working and move almost no work to the engine.</td>
+          <td><span class="pill weak">fits, adds little</span></td>
+        </tr>
+        <tr>
+          <td><h3><span class="pin">4</span>The official run itself</h3>A new challenge with one fixed small model. Each entry is training data or a training recipe. uli trains it, and the engine Darkbloom runs scores it.</td>
+          <td>Every entry to that challenge. flock alone has drawn 6,489 entries.</td>
+          <td>Yukon already runs a challenge around one fixed small model, arena-fortress, where people compete on the harness. Here they would compete on the training. The challenge sets the row size, so uli's window becomes a rule of the game. Each entry would be a training job from an outside user. At uli's measured speed a 20,000-token entry takes 15 to 20 minutes to train. Open: the Yukon team reviews and builds every challenge, so they would have to want this one, and the task to train for is not chosen.</td>
+          <td><span class="pill yes">yes, by design</span></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="note col">The classifier is a plain bag-of-words model, trained on the earliest 80% of each challenge and tested on the latest 20%. It stands in for the adapter. No adapter has been trained, so these scores are an early read and the adapter itself is still unmeasured.</p>
+  <p class="note col">The classifier is a plain bag-of-words model, trained on the earliest 80% of each challenge and tested on the latest 20%. It stands in for the adapter. No adapter has been trained, so these scores are an early read and the adapter itself is still unmeasured. A second party rebuilt the classifier from scratch and got the scores shown.</p>
 </section>
 
 <section class="col">
   <p class="eyebrow">Recommendation</p>
-  <h2>Start where uli is strong, and name the bigger prize</h2>
+  <h2>Hold the old plan, and choose between two real paths</h2>
   <div class="call">
     <ol>
-      <li><b>Hold the seven-hour training run for the check before submit.</b> The early read says it would land near guessing and miss its own bar of ten points over the base model.</li>
-      <li><b>Build job 3 first.</b> It is short text with a short answer, the shape uli has already been measured on. It runs on every submission. Its output is the number the Eigen letters ask about: the share of Yukon work that open models carry, week by week and challenge by challenge.</li>
-      <li><b>Treat job 2 as the prize.</b> A few participants already hand it to open models. For uli to teach it, uli has to learn from rows longer than 256 tokens. That is a uli decision and it is yours.</li>
+      <li><b>Hold the seven-hour training run for the check before submit.</b> Three reasons, none of which rest on the classifier. Only 4% to 20% of changes fit in uli's window. On the three challenges with enough recent results of every kind to test on (flock, mlxfast-gemma4, modexp), 57% to 63% of rejections sit inside the official machine's own measurement spread. And among flock's changes small enough to fit, 1,132 of 1,200 were rejected, so there is almost nothing to tell apart.</li>
+      <li><b>Do not build the clean-up job for its own sake.</b> It fits uli's shape and changes little.</li>
+      <li><b>Path A, the official run.</b> Propose a challenge where every entry is a uli training job. It is the one spot that fits uli as it is, and it gives uli outside users. It depends on the Yukon team.</li>
+      <li><b>Path B, the reviewer.</b> A few participants already hand this to open models. It depends on uli learning from rows longer than 256 tokens, which is a uli decision.</li>
     </ol>
   </div>
-  <p class="note">What is still unknown: how well the base Qwen3.5 9B does job 3 with no training. One evaluation on the Mac answers it, and it needs your yes first.</p>
+  <p class="note">Either path starts with a one-page plan for you to approve. Nothing gets built or trained before that, and nobody at Eigen is contacted unless you do it.</p>
 </section>
 
 <footer class="src col">
@@ -264,8 +272,8 @@ td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
     <li>Yukon's public API, all 73 challenges, saved 20 Nov 2026 02:41 UTC: 75,384 submissions.</li>
     <li>Public git history of 17 challenge repos, 48,596 submissions, every recorded commit found.</li>
     <li>Change sizes and the repeat-submission figures come from counting code with 358 automated tests, read by a separate reviewer.</li>
-    <li>Recomputed independently by a separate verifier, with matching results: the totals, the five outcome shares, the 41%, the open-model figures, and flock's change sizes.</li>
-    <li>The classifier scores and the Model-line counts are one-off measurements that no second party has checked.</li>
+    <li>Recomputed independently by a separate verifier, with matching results: the totals, the outcome shares, the 41%, the open-model figures, flock's change sizes, the measurement-spread figures, the repeat-submission figures, the recent-results counts, and the Model-line counts.</li>
+    <li>The classifier was rebuilt independently by the same verifier; its scores are the ones shown. The count of small flock changes that were rejected (1,132 of 1,200) has one source.</li>
   </ul>
 </footer>
 
