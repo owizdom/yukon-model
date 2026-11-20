@@ -32,7 +32,10 @@ def paired_difference(base: list[dict], tuned: list[dict], resamples: int = 1000
     if [r["site"] for r in base] != [r["site"] for r in tuned]:
         raise ValueError("the two arms are not judged on the same sites in the same order")
     n = len(base)
-    difference = rates(tuned)["valid_rate"] - rates(base)["valid_rate"]
+    gained = sum(1 for r in tuned if r["verdict"] == "valid") - sum(
+        1 for r in base if r["verdict"] == "valid"
+    )
+    difference = gained / n if n else 0.0
     if n == 0 or resamples <= 0:
         return {"difference": difference, "low": 0.0, "high": 0.0, "n": n, "passes": False}
     per_site = [
@@ -53,7 +56,7 @@ def paired_difference(base: list[dict], tuned: list[dict], resamples: int = 1000
         "low": low,
         "high": high,
         "n": n,
-        "passes": bool(difference >= MIN_DIFFERENCE and low > 0),
+        "passes": bool(gained * 10 >= n and low > 0),
     }
 
 

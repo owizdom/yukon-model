@@ -335,3 +335,175 @@ def test_build_is_deterministic():
 def test_build_with_mismatched_sites_raises_value_error():
     with pytest.raises(ValueError):
         report.build(arm([0, 1], prefix="a"), arm([1, 1], prefix="b"))
+
+
+# --------------------------------------------------------------------------
+# the pass rule at exactly ten points (float edge)
+# --------------------------------------------------------------------------
+
+
+def nested_arms(n, base_valid, extra_tuned):
+    """Base valid on the first base_valid sites; tuned valid on those plus the
+    next extra_tuned sites. The per-site difference is 0 or +1, never negative."""
+    base = [1] * base_valid + [0] * (n - base_valid)
+    tuned = [1] * (base_valid + extra_tuned) + [0] * (n - base_valid - extra_tuned)
+    return arm(base), arm(tuned)
+
+
+def test_exactly_ten_points_passes_at_60_sites():
+    # 12 vs 18 of 60: difference 0.10 in exact arithmetic (18/60 - 12/60 is
+    # 0.09999999999999998 in floats). Six sites have d = +1, the rest 0, none
+    # negative, so every resample's difference is >= 0. A resample has no copy
+    # of any of the six with probability (54/60) ** 60 = 0.0018, far under 2.5%,
+    # so the 2.5th percentile is positive.
+    base, tuned = nested_arms(60, 12, 6)
+
+    got = report.paired_difference(base, tuned)
+
+    assert got["difference"] == pytest.approx(0.10, abs=1e-12)
+    assert got["low"] > 0
+    assert got["passes"] is True
+
+
+def test_exactly_ten_points_passes_at_50_sites():
+    # 10 vs 15 of 50. Five positive sites; P(no copy of any) = 0.9 ** 50 = 0.005.
+    base, tuned = nested_arms(50, 10, 5)
+
+    got = report.paired_difference(base, tuned)
+
+    assert got["difference"] == pytest.approx(0.10, abs=1e-12)
+    assert got["low"] > 0
+    assert got["passes"] is True
+
+
+def test_exactly_ten_points_passes_at_40_sites():
+    # 8 vs 12 of 40. Four positive sites; P(no copy of any) = 0.9 ** 40 = 0.0148,
+    # under 2.5%, so the 2.5th percentile is positive (10,000 resamples: the
+    # count of all-zero resamples is about 148 with sd about 12, nowhere near 250).
+    base, tuned = nested_arms(40, 8, 4)
+
+    got = report.paired_difference(base, tuned)
+
+    assert got["difference"] == pytest.approx(0.10, abs=1e-12)
+    assert got["low"] > 0
+    assert got["passes"] is True
+
+
+def test_exactly_ten_points_at_20_sites_has_the_right_difference():
+    # 4 vs 6 of 20. Two positive sites; P(no copy of either) = 0.9 ** 20 = 0.12,
+    # above 2.5%, so the low bound is 0 and the pass rule fails on its second
+    # condition. Only the difference is asserted: it must be 0.10 up to float error.
+    base, tuned = nested_arms(20, 4, 2)
+
+    got = report.paired_difference(base, tuned)
+
+    assert got["difference"] == pytest.approx(0.10, abs=1e-12)
+    assert got["low"] == 0.0
+    assert got["passes"] is False
+
+
+def test_nine_and_a_third_points_does_not_pass_at_60_sites():
+    # 12 vs 17 of 60: five more sites, difference 0.0833 < 0.10, even though
+    # the interval low is above 0.
+    base, tuned = nested_arms(60, 12, 5)
+
+    got = report.paired_difference(base, tuned)
+
+    assert got["difference"] == pytest.approx(5 / 60, abs=1e-12)
+    assert got["low"] > 0
+    assert got["passes"] is False
+
+
+# --------------------------------------------------------------------------
+# the interval against an independent reference
+# --------------------------------------------------------------------------
+
+
+def reference_interval(per_site, per_mille_low, per_mille_high, resamples, seed):
+    """Independent nearest-rank bootstrap on integer sums.
+
+    The contract names random.Random(seed) and resampling with replacement but
+    not the draw call; this pins the shipped one: n calls of rng.randrange(n)
+    per resample, in order. Means are compared as integer sums (same n).
+    """
+    import random
+
+    n = len(per_site)
+    rng = random.Random(seed)
+    sums = []
+    for _ in range(resamples):
+        total = 0
+        for _ in range(n):
+            total += per_site[rng.randrange(n)]
+        sums.append(total)
+    sums.sort()
+
+    def pick(per_mille):
+        rank = (per_mille * resamples + 999) // 1000  # ceil
+        return sums[max(1, rank) - 1] / n
+
+    return pick(per_mille_low), pick(per_mille_high)
+
+
+def interleaved_case():
+    """60 sites: 13 tuned-only, 5 base-only, 10 both, 32 neither, interleaved
+    by a fixed pattern of kinds (not grouped)."""
+    kinds = (
+        ["t"] * 13 + ["b"] * 5 + ["both"] * 10 + ["none"] * 32
+    )
+    order = sorted(range(60), key=lambda i: (i * 37) % 60)  # a fixed permutation of 0..59
+    placed = [kinds[i] for i in order]
+    base_flags = [1 if k in ("b", "both") else 0 for k in placed]
+    tuned_flags = [1 if k in ("t", "both") else 0 for k in placed]
+    return base_flags, tuned_flags
+
+
+def test_the_interleaved_case_is_not_grouped():
+    base_flags, tuned_flags = interleaved_case()
+    per_site = [t - b for b, t in zip(base_flags, tuned_flags)]
+    assert (sum(base_flags), sum(tuned_flags), len(per_site)) == (15, 23, 60)
+    assert per_site.count(1) == 13 and per_site.count(-1) == 5
+    first_pos = per_site.index(1)
+    last_pos = len(per_site) - 1 - per_site[::-1].index(1)
+    assert -1 in per_site[first_pos:last_pos]
+
+
+def test_the_interval_matches_the_independent_reference():
+    base_flags, tuned_flags = interleaved_case()
+    per_site = [t - b for b, t in zip(base_flags, tuned_flags)]
+
+    got = report.paired_difference(
+        arm(base_flags), arm(tuned_flags), resamples=10000, seed=0
+    )
+
+    low, high = reference_interval(per_site, 25, 975, 10000, 0)
+    assert got["low"] == low
+    assert got["high"] == high
+    assert got["difference"] == pytest.approx(8 / 60)
+
+
+def test_a_90_percent_interval_would_differ_from_the_shipped_low():
+    base_flags, tuned_flags = interleaved_case()
+    per_site = [t - b for b, t in zip(base_flags, tuned_flags)]
+
+    got = report.paired_difference(
+        arm(base_flags), arm(tuned_flags), resamples=10000, seed=0
+    )
+
+    low90, high90 = reference_interval(per_site, 50, 950, 10000, 0)
+    assert low90 != got["low"]
+    assert high90 != got["high"]
+
+
+def test_losing_the_pairing_would_change_the_shipped_low():
+    base_flags, tuned_flags = interleaved_case()
+
+    got = report.paired_difference(
+        arm(base_flags), arm(tuned_flags), resamples=10000, seed=0
+    )
+
+    # Unpaired: sort each arm's 0/1 list, then difference index by index.
+    unpaired = [t - b for b, t in zip(sorted(base_flags), sorted(tuned_flags))]
+    low_unpaired, high_unpaired = reference_interval(unpaired, 25, 975, 10000, 0)
+    assert low_unpaired != got["low"]
+    assert high_unpaired != got["high"]
