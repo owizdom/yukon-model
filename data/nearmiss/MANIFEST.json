@@ -1,0 +1,26 @@
+[
+  {
+    "did_not_improve": 3608,
+    "dropped": {
+      "no_commit": 33,
+      "not_recoverable": 22
+    },
+    "improved_but_short": 0,
+    "kept": 3608,
+    "name": "eigenlabs-flock-challenge",
+    "near": 3663,
+    "other": 0
+  },
+  {
+    "did_not_improve": 2485,
+    "dropped": {
+      "no_commit": 15,
+      "not_recoverable": 6
+    },
+    "improved_but_short": 781,
+    "kept": 3266,
+    "name": "eigenlabs-flock-challenge-multi-x86",
+    "near": 3287,
+    "other": 0
+  }
+]

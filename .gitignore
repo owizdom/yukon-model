@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
+data/nearmiss/diffs/
+*.tar.zst

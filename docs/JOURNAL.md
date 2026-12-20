@@ -244,3 +244,45 @@ decided:  this is the untrained arm's real result under the pre-set rule. Readin
 blocked:  his decision on training time
 model:    claude-fable-5-2 (orchestrator)
 ```
+
+### 2026-12-20 · spec 0003 approved: near-miss corpus, verifier, challenge proposal; the model is shelved
+
+```
+stack:    owizdom/nearmiss-verifier, local only (origin is now the public repo owizdom/yukon-model; nothing pushed from this branch)
+pr:       none
+did:      wrote spec 0003 and the seam contract, drafted the yukon.org/create proposal, dispatched two test-writers on disjoint files
+files:    docs/specs/0003-near-miss-corpus-verifier-proposal.md, docs/specs/nearmiss-verify-contract.md, docs/proposal/yukon-create.md, docs/TASKS.md, docs/JOURNAL.md
+evidence: his words: "we are done w the model idea yeah, and we focus on the dataset, eveal and challenge proposal" and "yes, lets get to wrok, approved go".
+          recompute on data/census/2026-11-20/rows (75,384 rows): 47,199 rejected with a score and frontier, 21,984 within 1 percent (47%); of 14,158 with a diff, median 2,713 tokens, 0 under 20 tokens; reasons: 19,626 did not improve, 2,357 improved but fell short of the minimum step. Share by benchmark: flock-multi 3,287 of 3,671 (90%), mlxfast-gemma4 1,487 of 2,129 (70%), flock 3,663 of 5,533 (66%), labinius 24%, lighter-prover 8%, ecdsa.fail 5%.
+          the public post of 2026-12-17: 223 views, likes from Sreeram Kannan, Patrick Dugan (who forked the repo) and one other (his screenshots).
+          Layr-Labs/arena-fortress README and the API record read 2026-12-20: one fixed model, harness submitted, private pool, one-sided 95% lower bound, no cash prizes in season 0.
+          yukon.org/create read 2026-12-20 by a fetch agent: fields Name, Email, Institution, Field, The Problem, The Verifier, Link.
+decided:  (1) Q1 to Q4 were not answered with the approval. Defaults: no paid model run, institution Free Systems Lab, challenge name left open, the thread follow-up is his to post.
+          (2) The spec's single verify command is split into draw and verify; the live loops stay in scripts/. Recorded as an amendment in the contract.
+          (3) Open risk for the proposal's headline metric: the improving rate compares a one-proof score against the parent's score, and the one-proof noise on flock is not measured here. It must be measured before the proposal is submitted, or the metric falls back to the valid rate.
+blocked:  A7 and A8 load the model on his Mac and need his yes
+model:    claude-fable-5-2 (orchestrator, acting as architect); test-writers dispatched on the test-writer agent's own model
+```
+
+### 2026-12-20 · spec 0003 built: corpus extracted, verifier through review, noise measured
+
+```
+stack:    owizdom/nearmiss-verifier
+pr:       draft, opened after this entry
+did:      T1 and T2 written tests-first by separate agents; one review and two verifier passes; live extract; README table; release archive; flock noise run
+files:    nearmiss/*, edits/split.py, edits/verify.py, edits/cli.py, tests/nearmiss/*, tests/edits/test_{split,split_times,verify,verify_round2,cli_verify,cli_deep_json}.py, data/nearmiss/*, data/edits/flock/noise-base.jsonl, README.md, docs/proposal/yukon-create.md, scripts/noise_live.py
+evidence: `uv run pytest 2>&1 | gt-tripwire` before the last fix: "OK (pytest: 1096 executed, 0 skipped)"; the count after it is in the PR body.
+          live extract: flock near 3,663, kept 3,608, dropped 55 (no_commit 33, not_recoverable 22); flock-multi near 3,287, kept 3,266, dropped 21 (15, 6), improved_but_short 781 kept of 782. `python -m nearmiss check --out data/nearmiss` rc 0, and rc 0 again on a fresh unpack of the archive.
+          archive work/release/nearmiss-flock-2026-11-20.tar.zst, 28,217,211 bytes, sha256 df7269f6b2a9211237b9baee9782dc0e15683f7bf83743564bb6fdecefdc6011.
+          reviewer (claude-fable-5-2): 6 in-scope findings, 51 of 66 mutants killed, all 6,874 records matched their diffs, 50 rows per benchmark re-diffed from the mirror with 0 mismatches.
+          verifier pass 1 (claude-opus-5-5): FALSE. A repeated site id let verify report on a pre-cutoff site in one line order; a site with no submission key ended in a traceback.
+          verifier pass 2 (claude-opus-5-5): the leak claim held under every attack; FALSE only on a line of 200,000 nested brackets (RecursionError, exit 1). Fixed with four regression tests that failed first.
+          flock noise, unchanged base 8b3e509, one proof, no warm-up, five runs: 119,314; 255,064; 209,776; 263,562; 280,312. Mean 225,606, standard deviation 64,903 (29%). Other work was running on the Mac. benchmark.json says direction "+".
+decided:  (1) The contract's "times compare as strings" was wrong: census times carry milliseconds. Replaced by parsed instants after the implementer flagged it.
+          (2) The contract's single parent score was wrong: baselines are per verdict, with a relative margin, and direction has no default. The first default, "-", was the wrong way round for flock.
+          (3) One T1 test asserted the opposite of the contract (text outside the markers). The implementer left it failing and reported it; the orchestrator corrected the assertion.
+          (4) With 29 percent spread on a laptop, the improving rate cannot rank anything here. The proposal's metric is the valid rate; the improving rate waits for a quiet runner with warm-up and repeated proofs.
+          (5) Out-of-scope review items are follow-ups in the PR, not fixed.
+blocked:  A7 and A8 (the untrained rerun) need his yes
+model:    orchestrator and architect claude-fable-5-2; test-writers and implementers claude-sonnet-5-5 (self-reported); reviewer claude-fable-5-2; verifier claude-opus-5-5
+```
