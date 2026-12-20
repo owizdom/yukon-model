@@ -33,3 +33,26 @@ Never written by anyone here: `~/Desktop/code/uli` (read-only, used as a tool), 
 - [ ] Tuned eval on the same rows (AT4)
 - [ ] Report script (AT5)
 - [ ] Checkpoint C: Q1 result with three numbers and intervals
+
+# TASKS: spec 0003, near-miss corpus, verifier, challenge proposal
+
+Spec: `docs/specs/0003-near-miss-corpus-verifier-proposal.md`, approved 2026-12-20. Contract: `docs/specs/nearmiss-verify-contract.md`. Branch `owizdom/nearmiss-verifier`, main checkout, local commits only. No model is trained under this spec; the 0001 and 0002 tracks above are closed.
+
+| Track | Owns | AT |
+|---|---|---|
+| T1 tests | `tests/nearmiss/**` | A1 to A4 |
+| T1 corpus | `nearmiss/**`, `data/nearmiss/**`, `SHA256SUMS` | A1 to A4 |
+| T2 tests | `tests/edits/test_split.py`, `tests/edits/test_verify.py`, `tests/edits/test_cli_verify.py` | A5, A6 |
+| T2 verifier | `edits/split.py`, `edits/verify.py`, `edits/cli.py` | A5, A6 |
+| T3 proposal | `docs/proposal/**`, `README.md`, `docs/**` (orchestrator) | A9, A10 |
+
+## Status
+
+- [x] Spec 0003 approved, contract landed (2026-12-20)
+- [x] Failing tests for T1 and T2, then implementations, no test weakened (one test corrected against the contract, recorded in the journal)
+- [x] Review (Fable) and two verifier passes (Opus), fresh contexts; every in-scope finding fixed with a regression test
+- [x] Live extract for flock and flock-multi, counts equal the recompute (A1); `nearmiss check` clean (A2); archive 28 MB with its hash (A4)
+- [x] README table generated between markers, kill criteria section (A3, A10)
+- [x] Flock noise on the base commit measured: five runs, 119,314 to 280,312
+- [ ] Untrained rerun reproduces 1 of 60, timed (A7, A8): needs his yes before the model loads
+- [x] Proposal drafted: `docs/proposal/yukon-create.md` (A9); submission is his
