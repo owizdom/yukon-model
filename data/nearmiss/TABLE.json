@@ -1,0 +1,58 @@
+[
+  {
+    "improved_but_short": 0,
+    "name": "eigenlabs/flock-challenge",
+    "near": 3663,
+    "rejected_scored": 5533,
+    "share": 66
+  },
+  {
+    "improved_but_short": 782,
+    "name": "eigenlabs/flock-challenge-multi/x86",
+    "near": 3287,
+    "rejected_scored": 3671,
+    "share": 90
+  },
+  {
+    "improved_but_short": 51,
+    "name": "davidtai/qwen38-125b-a6b-cuda-v1",
+    "near": 1915,
+    "rejected_scored": 4267,
+    "share": 45
+  },
+  {
+    "improved_but_short": 0,
+    "name": "davidtai/mlxfast-gemma4-26b-a4b",
+    "near": 1487,
+    "rejected_scored": 2129,
+    "share": 70
+  },
+  {
+    "improved_but_short": 0,
+    "name": "eigenlabs/lighter-prover-challenge",
+    "near": 638,
+    "rejected_scored": 7611,
+    "share": 8
+  },
+  {
+    "improved_but_short": 0,
+    "name": "Holindauer/labinius-fast",
+    "near": 528,
+    "rejected_scored": 2187,
+    "share": 24
+  },
+  {
+    "improved_but_short": 16,
+    "name": "davidtai/qwen38-125b-a6b-mlx-v1",
+    "near": 440,
+    "rejected_scored": 2247,
+    "share": 20
+  },
+  {
+    "improved_but_short": 0,
+    "name": "gpsanant/ecdsafail-challenge",
+    "near": 154,
+    "rejected_scored": 3356,
+    "share": 5
+  }
+]
