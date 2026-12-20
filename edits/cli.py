@@ -100,7 +100,7 @@ def _run_draw(args: argparse.Namespace) -> int:
         sites = _read_jsonl(args.sites)
         ledger = _read_ledger(args.ledger)
         chosen = split.draw(split.after(sites, ledger, args.since), args.n, args.seed)
-    except (ValueError, OSError) as err:
+    except (ValueError, OSError, RecursionError) as err:
         print(f"edits draw: {err}", file=sys.stderr)
         return 2
     text = "".join(json.dumps(s, sort_keys=True, separators=(",", ":")) + "\n" for s in chosen)
@@ -122,7 +122,7 @@ def _run_verify(args: argparse.Namespace) -> int:
             parent_score=args.parent_score, direction=args.direction,
             margin=args.margin,
         )
-    except (ValueError, OSError) as err:
+    except (ValueError, OSError, RecursionError) as err:
         print(f"edits verify: {err}", file=sys.stderr)
         return 2
     text = json.dumps(data, indent=2, sort_keys=True) + "\n"
