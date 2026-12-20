@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 from census import tokens as census_tokens
-from edits import hunks, report, rows, template
+from edits import hunks, report, rows, split, template, verify
 
 
 def _read_jsonl(path: str | Path) -> list[dict]:
@@ -70,6 +72,68 @@ def _run_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _write_atomic(path: str | Path, data: bytes) -> None:
+    """Write beside the target and rename, so a failure leaves the old file whole."""
+    target = Path(path)
+    fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".edits-")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+        os.replace(tmp, target)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _read_ledger(path: str | Path) -> dict:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("the ledger file must be a JSON object")
+    return data
+
+
+def _run_draw(args: argparse.Namespace) -> int:
+    try:
+        sites = _read_jsonl(args.sites)
+        ledger = _read_ledger(args.ledger)
+        chosen = split.draw(split.after(sites, ledger, args.since), args.n, args.seed)
+    except (ValueError, OSError) as err:
+        print(f"edits draw: {err}", file=sys.stderr)
+        return 2
+    text = "".join(json.dumps(s, sort_keys=True, separators=(",", ":")) + "\n" for s in chosen)
+    try:
+        _write_atomic(args.out, text.encode("utf-8"))
+    except OSError as err:
+        print(f"edits draw: {err}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _run_verify(args: argparse.Namespace) -> int:
+    try:
+        verdicts = _read_jsonl(args.verdicts)
+        sites = _read_jsonl(args.sites)
+        ledger = _read_ledger(args.ledger)
+        data = verify.report(
+            verdicts, sites, ledger, args.since, args.n, args.seed, args.model,
+            parent_score=args.parent_score, direction=args.direction,
+            margin=args.margin,
+        )
+    except (ValueError, OSError) as err:
+        print(f"edits verify: {err}", file=sys.stderr)
+        return 2
+    text = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    try:
+        _write_atomic(args.out, text.encode("utf-8"))
+    except OSError as err:
+        print(f"edits verify: {err}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m edits")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -90,6 +154,29 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--tuned", required=True)
     p.add_argument("--out", required=True)
     p.set_defaults(run=_run_report)
+
+    p = sub.add_parser("draw", help="draw test sites promoted after a cutoff")
+    p.add_argument("--sites", required=True)
+    p.add_argument("--ledger", required=True)
+    p.add_argument("--since", required=True)
+    p.add_argument("--n", required=True, type=int)
+    p.add_argument("--seed", required=True, type=int)
+    p.add_argument("--out", required=True)
+    p.set_defaults(run=_run_draw)
+
+    p = sub.add_parser("verify", help="turn verdicts into a report, refusing leaks")
+    p.add_argument("--verdicts", required=True)
+    p.add_argument("--sites", required=True)
+    p.add_argument("--ledger", required=True)
+    p.add_argument("--since", required=True)
+    p.add_argument("--n", required=True, type=int)
+    p.add_argument("--seed", required=True, type=int)
+    p.add_argument("--model", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--parent-score", type=float, default=None)
+    p.add_argument("--direction", default=None)
+    p.add_argument("--margin", type=float, default=0.0)
+    p.set_defaults(run=_run_verify)
     return parser
 
 
