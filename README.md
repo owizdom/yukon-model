@@ -38,13 +38,13 @@ A rejected run counts as a near miss when its score lands within 1 percent of th
 | gpsanant/ecdsafail-challenge | 3,356 | 154 | 5% | 0 |
 <!-- nearmiss:end -->
 
-The corpus in `data/nearmiss/` holds one record per near miss on the two flock benchmarks, 6,874 in all, each with its score, the best score it was chasing, the reason it was rejected and the hash of its diff. The diffs themselves are in the release archive, checked by `SHA256SUMS`. Rows without a recoverable commit are listed in the `.dropped.jsonl` files with the reason. A record names nobody.
+The corpus in `data/nearmiss/` holds one record per near miss on the two flock benchmarks, 6,874 in all, each with its score, the best score it was chasing, the reason it was rejected and the hash of its diff. The diffs themselves are in the release archive `nearmiss-flock-2026-11-20.tar.zst` (28 MB), whose hash is in `data/nearmiss/SHA256SUMS`. Unpack it with `zstd -d --long=27 -c FILE | tar xf -`, then `python -m nearmiss check --out DIR` confirms every diff against its record. Rows without a recoverable commit are listed in the `.dropped.jsonl` files with the reason. A record names nobody.
 
 ## The verifier
 
 `python -m edits draw` picks test sites only from changes promoted after a cutoff instant, and `python -m edits verify` turns judged answers into a report. Both refuse a site at or before the cutoff, a site missing from the ledger, a repeated site id and a malformed record. A model cannot be scored on an answer it could have trained on.
 
-The report gives the valid rate, the improving rate and the exact-match rate, each with a one-sided 95 percent lower bound. The measured floor: an untrained Qwen3.5 9B, 60 sites, 1 valid, 0 matching the real edit.
+The report gives the valid rate, the improving rate and the exact-match rate, each with a one-sided 95 percent lower bound. The measured floor: an untrained Qwen3.5 9B, 60 sites, 1 valid, 0 matching the real edit. One benchmark run on a laptop is too noisy to rank improvements on: five runs of the unchanged code scored from 119,314 to 280,312 (`data/edits/flock/noise-base.jsonl`). The valid rate is the metric until that is measured on a quiet runner.
 
 ## Kill criteria
 

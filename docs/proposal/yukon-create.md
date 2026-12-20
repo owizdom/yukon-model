@@ -18,13 +18,13 @@ Inference optimisation
 
 How much real Yukon work can a small open model do, when it has to fit on one provider's Mac?
 
-Solvers submit open weights, or an adapter on a named open base, that run in 16 GB of memory. The harness is fixed. It hands the model a short piece of code from the flock prover and asks for a faster version. Each site comes from a change that a human or agent later got promoted on Yukon, so every question has a known good answer and a real judge.
+Solvers submit open weights, or an adapter on a named open base, that run in 16 GB of memory. The harness is fixed: it hands the model a short piece of flock's prover and asks for a faster version. Each site comes from a change later promoted on Yukon, so every question has a known good answer and a real judge.
 
-The metric is the valid rate: the share of sites where the model's edit builds and passes flock's own verification. The board ranks by the one-sided 95 percent lower bound of that rate. A second number, the improving rate, counts valid edits that also beat the unedited checkout's score by more than the benchmark's run-to-run noise; it becomes the ranking metric once that noise is measured.
+The metric is the valid rate: the share of sites where the model's edit builds and passes flock's own verification. The board ranks by the one-sided 95 percent lower bound of that rate. The improving rate counts valid edits that also beat the unedited checkout's score by more than the benchmark's run-to-run noise. On a laptop that noise is too large to rank on: five runs of unchanged code scored between 119,000 and 280,000. On the organiser's runner, with warm-up and repeated proofs, it can become the ranking metric.
 
-Today's floor is measured. An untrained Qwen3.5 9B produced 1 valid edit out of 60 sites, a lower bound of 0.09 percent, and matched the real edit on none. 59 of its answers did not compile.
+The measured floor: an untrained Qwen3.5 9B produced 1 valid edit in 60 sites, a lower bound of 0.09 percent, and matched the real edit on none. 59 of its answers did not compile.
 
-Why it matters: Yukon's history is the training set. On the flock benchmarks, three quarters of rejected runs finish within 1 percent of the best score, and on flock-multi 782 runs improved the score and still fell short of the minimum step. That is 6,874 labelled near misses with their diffs, published with this proposal. Arena: Fortress asked how much a harness can get out of one fixed model. This asks the opposite question, and its answer is a number for whether small models can do Yukon work on the engine Darkbloom runs.
+Why it matters: on the flock benchmarks, three quarters of rejected runs finish within 1 percent of the best score, and on flock-multi 782 runs improved the score and still fell short of the minimum step. That is 6,874 labelled near misses with their diffs, published with this proposal. Arena: Fortress fixed the model and asked for the harness. This fixes the harness and asks for the model, which gives a number for whether small models can do Yukon work on the engine Darkbloom runs.
 
 ## The Verifier: how is a submission scored objectively?
 
